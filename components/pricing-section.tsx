@@ -7,7 +7,7 @@ const coreFeatures = [
   "Full DSP pipeline: ANF, spectral subtraction, voice EQ, WDRC",
   "Dual-view spectrum analyzer",
   "Cross-platform: Windows, macOS, Linux",
-  "100% offline, no cloud, no telemetry",
+  "Audio and logs stay on your PC",
   "Free updates for life",
 ]
 
@@ -65,14 +65,14 @@ export function PricingSection() {
                 ))}
               </ul>
 
-              <a
-                href="#"
+              <button
+                type="button"
+                onClick={openWaitlist}
                 className="block w-full rounded-lg py-3 text-center text-sm font-bold uppercase tracking-widest transition-opacity hover:opacity-90"
                 style={{ border: "1px solid rgba(60,200,120,0.3)", color: "#3DC87A" }}
-                onClick={(e) => { e.preventDefault(); openWaitlist(); }}
               >
-                Download Free Core
-              </a>
+                Get Core When It Opens
+              </button>
             </div>
           </div>
 
@@ -106,7 +106,7 @@ export function PricingSection() {
                 <span className="text-sm text-muted-foreground pb-2">one-time payment</span>
               </div>
               <p className="text-xs font-semibold mb-8" style={{ color: "var(--amber)" }}>
-                Includes 15-day free trial &nbsp;·&nbsp; No credit card required
+                Download opens soon &nbsp;·&nbsp; Waitlist gets it first
               </p>
 
               {/* Feature list */}
@@ -129,7 +129,7 @@ export function PricingSection() {
                 className="block w-full rounded-lg py-4 text-center text-sm font-black uppercase tracking-widest transition-opacity hover:opacity-90"
                 style={{ backgroundColor: "var(--amber)", color: "#0D0900" }}
               >
-                Start Free Trial
+                Join the Waitlist
               </button>
               <p className="mt-3 text-center text-xs text-muted-foreground">
                 Waitlist members lock in <span style={{ color: "var(--amber)" }}>$29 founding price</span>
@@ -140,7 +140,7 @@ export function PricingSection() {
 
         {/* Trust row */}
         <div className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-2 text-xs text-muted-foreground">
-          {["No Subscriptions", "100% Offline", "Instant Download", "30-Day Guarantee"].map((t) => (
+          {["No Subscriptions", "Core DSP runs offline", "One-time payment"].map((t) => (
             <span key={t} className="flex items-center gap-1.5">
               <span style={{ color: "#3DC87A" }}>✓</span> {t}
             </span>

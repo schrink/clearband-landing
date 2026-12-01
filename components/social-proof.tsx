@@ -27,12 +27,11 @@ export function SocialProof() {
           From the shack
         </p>
         <h2 className="text-3xl font-bold text-foreground sm:text-4xl text-balance">
-          Real operator stories coming soon
+          Be one of the first operators on the air with it
         </h2>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-          We&apos;re collecting notes from early testers running the full hear-understand-log
-          workflow once the trial opens. Join the waitlist to be among the first to build your
-          cockpit and lock in the founding price.
+          The download opens to the waitlist first. Join to get it as soon as it&apos;s ready and
+          lock in the founding price.
         </p>
         <button
           type="button"

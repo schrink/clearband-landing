@@ -56,8 +56,8 @@ export function TechSpecsSection() {
         >
           <p className="text-sm font-semibold text-foreground mb-1">Local-First by design</p>
           <p className="text-xs text-muted-foreground max-w-lg mx-auto">
-            Your audio, transcripts, and logbook never leave your machine. Only the opt-in DX Cluster and
-            QRZ.com plugins reach the internet - and only after you turn them on.
+            Your audio, transcripts, and logbook never leave your machine. The app only sends your
+            callsign, OS and version once, when you register it.
           </p>
         </div>
       </div>

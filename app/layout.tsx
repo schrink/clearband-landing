@@ -2,6 +2,8 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Inter, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
+import Script from "next/script"
+import { GA_MEASUREMENT_ID } from "@/lib/gtag"
 import "./globals.css"
 
 const _inter = Inter({ subsets: ["latin"] })
@@ -11,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://clearbandai.app"),
   title: "ClearBand AI - The Amateur Radio AI Cockpit",
   description:
-    "ClearBand is the AI cockpit for Amateur Radio: a local audio engine plus a plugin ecosystem that transcribes, extracts callsigns, and logs contacts automatically. Core DSP, transcripts, and DXCC lookups stay on your PC. $29 lifetime license.",
+    "ClearBand is the AI cockpit for Amateur Radio: a local audio engine plus a plugin ecosystem that transcribes, extracts callsigns, and logs contacts automatically. Core DSP, transcripts, and DXCC lookups stay on your PC. Core is free; Pro is a one-time $49.",
   keywords: ["amateur radio", "ham radio", "logbook", "ADIF", "callsign", "voice transcription", "DXCC", "noise reduction", "DSP", "AI audio", "DX", "ClearBand"],
   robots: {
     index: true,
@@ -38,7 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "ClearBand AI - The Amateur Radio AI Cockpit",
     description:
-      "Hear what you've been missing. Understand who is calling. Log it automatically. A local audio engine plus a plugin ecosystem for Amateur Radio. $29 lifetime license.",
+      "Hear what you've been missing. Understand who is calling. Log it automatically. A local audio engine plus a plugin ecosystem for Amateur Radio. Core is free; Pro is a one-time $49.",
     url: "https://clearbandai.app",
     siteName: "ClearBand AI",
     images: [
@@ -71,6 +73,13 @@ export default function RootLayout({
       <body className="font-sans antialiased">
         {children}
         <Analytics />
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}');`}
+        </Script>
       </body>
     </html>
   )

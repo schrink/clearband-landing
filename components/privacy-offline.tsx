@@ -10,12 +10,8 @@ const local = [
 
 const optIn = [
   {
-    name: "DX Cluster",
-    detail: "Fetches live spots from a cluster you choose. Off until you enable it.",
-  },
-  {
-    name: "QRZ.com Lookup",
-    detail: "Sends a callsign to QRZ for name/QTH after you sign in. Off by default.",
+    name: "One-time registration",
+    detail: "When you register the app, it sends your callsign, OS and app version once. No audio, transcripts or logs.",
   },
 ]
 
@@ -31,7 +27,7 @@ export function PrivacyOffline() {
         </h2>
         <p className="mt-4 text-center text-sm text-muted-foreground max-w-xl mx-auto">
           We will not pretend the whole app is a black box. Everything that touches your audio and logs
-          runs on-device. The only things that reach the internet are optional plugins you switch on yourself.
+          runs on-device. The only thing the app sends is a one-time registration with your callsign, OS and app version.
         </p>
 
         <div className="mt-14 grid gap-6 md:grid-cols-2">
@@ -53,7 +49,7 @@ export function PrivacyOffline() {
               ))}
             </ul>
             <p className="mt-5 text-xs text-muted-foreground">
-              No cloud, no telemetry, no accounts. This part works with your network cable unplugged.
+              No cloud processing. Audio, transcripts and logs never leave your PC.
             </p>
           </div>
 
@@ -64,7 +60,7 @@ export function PrivacyOffline() {
           >
             <div className="flex items-center gap-3 mb-5">
               <Globe2 className="h-5 w-5" style={{ color: "#7FB0FF" }} />
-              <h3 className="text-base font-bold text-foreground">Opt-in, needs the internet</h3>
+              <h3 className="text-base font-bold text-foreground">What the app sends</h3>
             </div>
             <ul className="space-y-4">
               {optIn.map((item) => (
@@ -75,7 +71,7 @@ export function PrivacyOffline() {
               ))}
             </ul>
             <p className="mt-5 text-xs text-muted-foreground">
-              These plugins are disabled out of the box and clearly labelled inside the Lab tab.
+              That is all. Nothing is sent while you listen, transcribe or log.
             </p>
           </div>
         </div>

@@ -6,7 +6,7 @@ export function HeroSection() {
   const { openWaitlist } = useWaitlist()
 
   return (
-    <section className="relative overflow-hidden pt-28 pb-24" style={{ backgroundColor: "#0D0900" }}>
+    <section className="relative overflow-hidden pt-36 pb-24" style={{ backgroundColor: "#0D0900" }}>
       {/* Subtle radial amber glow behind headline */}
       <div
         className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2"
@@ -66,7 +66,7 @@ export function HeroSection() {
             className="rounded px-8 py-3 text-sm font-bold uppercase tracking-widest transition-opacity hover:opacity-90"
             style={{ backgroundColor: "var(--amber)", color: "#0D0900" }}
           >
-            Start Free Trial
+            Join the Waitlist
           </button>
           <a
             href="#workflow"
@@ -77,7 +77,7 @@ export function HeroSection() {
           </a>
         </div>
         <p className="mt-3 text-center text-xs text-muted-foreground">
-          Windows &nbsp;·&nbsp; macOS &nbsp;·&nbsp; Linux &nbsp;·&nbsp; 15-day free trial
+          Windows &nbsp;·&nbsp; macOS &nbsp;·&nbsp; Linux &nbsp;·&nbsp; Download opens soon
         </p>
 
         {/* App Screenshot */}

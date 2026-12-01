@@ -22,6 +22,13 @@ export function Navbar() {
           : "bg-transparent"
       }`}
     >
+      <a
+        href="https://tangoxray.com/rx?utm_source=clearbandai&utm_medium=banner&utm_campaign=legacy_site"
+        className="block w-full px-4 py-2 text-center text-xs font-semibold tracking-wide transition-opacity hover:opacity-90"
+        style={{ backgroundColor: "var(--amber)", color: "#0D0900" }}
+      >
+        ClearBand is now TangoXray RX. Hear the before/after &rarr;
+      </a>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         {/* Logo */}
         <a href="/" className="flex items-center gap-2">
@@ -64,7 +71,7 @@ export function Navbar() {
             className="rounded px-4 py-2 text-xs font-bold uppercase tracking-widest transition-opacity hover:opacity-90"
             style={{ backgroundColor: "var(--amber)", color: "#0D0900" }}
           >
-            Download Free
+            Join Waitlist
           </button>
         </div>
       </div>

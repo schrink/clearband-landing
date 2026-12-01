@@ -12,6 +12,14 @@ const ratelimit = new Ratelimit({
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+// The first 23 signups (all before this date) were promised Pro at $19 and keep it.
+// Everyone who joins from this date on gets the $29 founding price (regular Pro price $49).
+const EARLY_CUTOFF_MS = Date.UTC(2026, 11, 1)
+
+function tierFor(signedUpAt: number) {
+  return signedUpAt < EARLY_CUTOFF_MS ? "early_19" : "founding_29"
+}
+
 async function notifySignup(email: string) {
   const apiKey = process.env.RESEND_API_KEY
   if (!apiKey) {
@@ -33,7 +41,7 @@ async function notifySignup(email: string) {
       "New ClearBand AI waitlist signup",
       "",
       `Email: ${email}`,
-      `Offer: $19 founding lifetime price`,
+      `Offer: Pro at $29 founding price (regular $49)`,
       `Time: ${new Date().toISOString()}`,
       "",
       "Stored in Upstash Redis hash: waitlist:emails",
@@ -43,7 +51,7 @@ async function notifySignup(email: string) {
         <p style="color:#E8A020;font-size:12px;letter-spacing:0.15em;text-transform:uppercase;margin:0 0 12px">ClearBand AI</p>
         <h1 style="font-size:24px;margin:0 0 16px">New waitlist signup</h1>
         <p style="margin:0 0 8px"><strong>Email:</strong> <a href="mailto:${email}" style="color:#E8A020">${email}</a></p>
-        <p style="margin:0 0 8px"><strong>Offer:</strong> $19 founding lifetime price</p>
+        <p style="margin:0 0 8px"><strong>Offer:</strong> Pro at $29 founding price (regular $49)</p>
         <p style="margin:0;color:#8A7A56;font-size:13px">${new Date().toISOString()}</p>
       </div>
     `,
@@ -74,7 +82,7 @@ export async function POST(request: NextRequest) {
 
     const existing = await redis.hget("waitlist:emails", email)
     if (existing) {
-      return NextResponse.json({ message: "already_registered" })
+      return NextResponse.json({ message: "already_registered", tier: tierFor(Number(existing)) })
     }
 
     await redis.hset("waitlist:emails", { [email]: Date.now() })
@@ -84,7 +92,7 @@ export async function POST(request: NextRequest) {
       console.error("Waitlist notify error:", err)
     })
 
-    return NextResponse.json({ message: "registered" })
+    return NextResponse.json({ message: "registered", tier: tierFor(Date.now()) })
   } catch (error) {
     console.error("Waitlist error:", error)
     return NextResponse.json({ error: "Internal server error" }, { status: 500 })

@@ -1,6 +1,6 @@
 "use client"
 
-import { FileText, ScanSearch, BookMarked, Globe2, Radio, Wifi } from "lucide-react"
+import { FileText, ScanSearch, BookMarked, Globe2 } from "lucide-react"
 
 const plugins = [
   {
@@ -26,18 +26,6 @@ const plugins = [
     title: "DXCC Lookup",
     description: "Resolves the country/entity for any callsign from an on-device database.",
     connectivity: "local",
-  },
-  {
-    icon: Radio,
-    title: "DX Cluster",
-    description: "Cross-references live spots to prioritize the calls worth chasing.",
-    connectivity: "internet",
-  },
-  {
-    icon: Wifi,
-    title: "QRZ.com Lookup",
-    description: "Optionally enrich a logged contact with name and QTH from your QRZ account.",
-    connectivity: "internet",
   },
 ]
 
@@ -95,7 +83,7 @@ export function PluginEcosystem() {
         </div>
 
         {/* Plugin cards */}
-        <div className="mt-20 grid gap-px sm:grid-cols-2 lg:grid-cols-3 rounded-xl overflow-hidden border border-border">
+        <div className="mt-20 grid gap-px sm:grid-cols-2 lg:grid-cols-4 rounded-xl overflow-hidden border border-border">
           {plugins.map((plugin) => (
             <div
               key={plugin.title}
@@ -128,10 +116,6 @@ export function PluginEcosystem() {
           ))}
         </div>
 
-        <p className="mt-6 text-center text-xs text-muted-foreground max-w-lg mx-auto">
-          Plugins marked <span style={{ color: "#7FB0FF" }}>Opt-in · Internet</span> are disabled by default and
-          only reach the network after you turn them on and sign in.
-        </p>
       </div>
     </section>
   )

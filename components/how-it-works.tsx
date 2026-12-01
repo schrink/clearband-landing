@@ -24,7 +24,7 @@ const steps = [
     number: "04",
     title: "Log it automatically",
     description:
-      "The contact is written straight to your logbook (ADIF). Enable optional online plugins to enrich it with QRZ.com or DX Cluster data.",
+      "The contact is written straight to your logbook (ADIF), ready to export to any logging program.",
     local: true,
   },
 ]
@@ -95,7 +95,7 @@ export function HowItWorks() {
             ))}
           </div>
           <p className="mt-4 text-center text-xs text-muted-foreground">
-            Every stage above runs locally. DX Cluster and QRZ.com enrichment are optional, opt-in add-ons.
+            Every stage above runs locally on your PC.
           </p>
         </div>
 

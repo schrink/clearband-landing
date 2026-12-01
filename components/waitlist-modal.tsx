@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react"
 import { CheckCircle2, Loader2, Radio, X } from "lucide-react"
 import { useWaitlist } from "@/components/waitlist-context"
+import { trackWaitlistSignup } from "@/lib/gtag"
 
 type Status = "idle" | "loading" | "ok" | "exists" | "error"
 
@@ -10,6 +11,7 @@ export function WaitlistModal() {
   const { open, closeWaitlist } = useWaitlist()
   const [email, setEmail] = useState("")
   const [status, setStatus] = useState<Status>("idle")
+  const [early, setEarly] = useState(false)
   const [errorMsg, setErrorMsg] = useState("")
   const inputRef = useRef<HTMLInputElement>(null)
   const titleId = useId()
@@ -19,6 +21,7 @@ export function WaitlistModal() {
 
     setEmail("")
     setStatus("idle")
+    setEarly(false)
     setErrorMsg("")
     const t = requestAnimationFrame(() => inputRef.current?.focus())
     const prevOverflow = document.body.style.overflow
@@ -48,7 +51,10 @@ export function WaitlistModal() {
       })
       const data = await res.json().catch(() => ({}))
       if (res.ok) {
-        setStatus(data.message === "already_registered" ? "exists" : "ok")
+        const isNew = data.message !== "already_registered"
+        if (isNew) trackWaitlistSignup()
+        setEarly(data.tier === "early_19")
+        setStatus(isNew ? "ok" : "exists")
         setEmail("")
       } else {
         setStatus("error")
@@ -115,9 +121,18 @@ export function WaitlistModal() {
                 {status === "exists" ? "You're already locked in" : "Founding price locked in"}
               </h2>
               <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
-                You&apos;re set for{" "}
-                <strong className="text-foreground">$19 lifetime</strong> at launch
-                (regular $29) plus early trial access. We&apos;ll email you when it&apos;s ready.
+                {early ? (
+                  <>
+                    You joined early, so you keep your original{" "}
+                    <strong className="text-foreground">$19 lifetime</strong> price for Pro (regular $49).
+                  </>
+                ) : (
+                  <>
+                    You&apos;re set for Pro at{" "}
+                    <strong className="text-foreground">$29 lifetime</strong> (regular $49).
+                  </>
+                )}{" "}
+                Core noise reduction stays free. We&apos;ll email you when the download opens.
               </p>
               <button
                 type="button"
@@ -138,11 +153,11 @@ export function WaitlistModal() {
                   Founding operator offer
                 </p>
                 <h2 id={titleId} className="text-2xl font-bold text-foreground text-balance">
-                  Lock in $19 at launch
+                  Lock in Pro for $29
                 </h2>
                 <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
-                  Join now and skip the line - early access to the trial, plus a founding
-                  lifetime price when ClearBand drops.
+                  Core noise reduction is free. Join now to get the download first and a founding
+                  lifetime price on the Pro modules.
                 </p>
               </div>
 
@@ -159,10 +174,10 @@ export function WaitlistModal() {
                     className="text-sm text-muted-foreground line-through"
                     style={{ textDecorationThickness: "1.5px" }}
                   >
-                    $29
+                    $49
                   </span>
                   <span className="text-4xl font-black tracking-tight" style={{ color: "var(--amber)" }}>
-                    $19
+                    $29
                   </span>
                   <span className="text-xs text-muted-foreground uppercase tracking-widest">
                     lifetime
@@ -170,10 +185,10 @@ export function WaitlistModal() {
                 </div>
                 <ul className="mt-3 space-y-1.5 text-center text-xs text-muted-foreground">
                   <li>
-                    <span style={{ color: "var(--amber)" }}>✓</span> Save $10 vs launch price
+                    <span style={{ color: "var(--amber)" }}>✓</span> Save $20 on Pro, one-time payment
                   </li>
                   <li>
-                    <span style={{ color: "var(--amber)" }}>✓</span> First in line for the 15-day trial
+                    <span style={{ color: "var(--amber)" }}>✓</span> First in line when the download opens
                   </li>
                   <li>
                     <span style={{ color: "var(--amber)" }}>✓</span> No credit card to join
@@ -222,7 +237,7 @@ export function WaitlistModal() {
                       Locking in…
                     </>
                   ) : (
-                    "Claim $19 Founding Price"
+                    "Claim $29 Founding Price"
                   )}
                 </button>
               </form>

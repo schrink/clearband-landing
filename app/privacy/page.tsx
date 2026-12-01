@@ -74,7 +74,7 @@ export default function PrivacyPage() {
         <ul>
           <li>
             <strong>Service providers</strong> that help us host the site, store waitlist data, send email, and run
-            analytics (for example Vercel, Upstash/Redis, Resend)
+            analytics (for example Vercel, Upstash/Redis, Resend, Google Analytics)
           </li>
           <li>
             <strong>Professional advisors</strong> or authorities when required by law or to protect our rights
@@ -86,8 +86,9 @@ export default function PrivacyPage() {
       <section className="space-y-3">
         <h2>6. Cookies and analytics</h2>
         <p>
-          We may use cookies or similar technologies for essential site operation and privacy-friendly analytics. You
-          can control cookies through your browser settings. Blocking some cookies may affect site features.
+          We use cookies or similar technologies for essential site operation and for analytics (Vercel Web Analytics
+          and Google Analytics, which counts visits and waitlist signups). You can control cookies through your
+          browser settings. Blocking some cookies may affect site features.
         </p>
       </section>
 
