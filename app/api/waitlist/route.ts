@@ -62,7 +62,16 @@ async function notifySignup(email: string) {
   }
 }
 
+// RX launched on 4 Dec 2026 as TangoXray RX, so the waitlist is closed. The stored list stays as it is.
+const WAITLIST_CLOSED = true
+
 export async function POST(request: NextRequest) {
+  if (WAITLIST_CLOSED) {
+    return NextResponse.json(
+      { error: "closed", message: "ClearBand is out as TangoXray RX.", download: "https://tangoxray.com/rx#download" },
+      { status: 410 }
+    )
+  }
   try {
     const ip = request.headers.get("x-forwarded-for") ?? "unknown"
     const { success } = await ratelimit.limit(ip)

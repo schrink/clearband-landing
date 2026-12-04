@@ -11,9 +11,9 @@ const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://clearbandai.app"),
-  title: "ClearBand AI - The Amateur Radio AI Cockpit",
+  title: "ClearBand AI is now TangoXray RX - The Amateur Radio AI Cockpit",
   description:
-    "ClearBand is the AI cockpit for Amateur Radio: a local audio engine plus a plugin ecosystem that transcribes, extracts callsigns, and logs contacts automatically. Core DSP, transcripts, and DXCC lookups stay on your PC. Core is free; Pro is a one-time $49.",
+    "ClearBand is now TangoXray RX, out now for Windows, macOS and Linux. The AI cockpit for Amateur Radio: a local audio engine plus a plugin ecosystem that transcribes, extracts callsigns, and logs contacts automatically. Core DSP, transcripts, and DXCC lookups stay on your PC. Core is free; Pro is a one-time $49.",
   keywords: ["amateur radio", "ham radio", "logbook", "ADIF", "callsign", "voice transcription", "DXCC", "noise reduction", "DSP", "AI audio", "DX", "ClearBand"],
   robots: {
     index: true,
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
-    title: "ClearBand AI - The Amateur Radio AI Cockpit",
+    title: "ClearBand AI is now TangoXray RX - The Amateur Radio AI Cockpit",
     description:
       "Hear what you've been missing. Understand who is calling. Log it automatically. A local audio engine plus a plugin ecosystem for Amateur Radio. Core is free; Pro is a one-time $49.",
     url: "https://clearbandai.app",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ClearBand AI - The Amateur Radio AI Cockpit",
+    title: "ClearBand AI is now TangoXray RX - The Amateur Radio AI Cockpit",
     description:
       "Hear what you've been missing. Understand who is calling. Log it automatically. A local audio engine plus a plugin ecosystem for Amateur Radio.",
     images: ["/og.png"],

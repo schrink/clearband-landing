@@ -1,10 +1,8 @@
 "use client"
 
-import { useWaitlist } from "@/components/waitlist-context"
+import { DOWNLOAD_URL } from "@/lib/links"
 
 export function HeroSection() {
-  const { openWaitlist } = useWaitlist()
-
   return (
     <section className="relative overflow-hidden pt-36 pb-24" style={{ backgroundColor: "#0D0900" }}>
       {/* Subtle radial amber glow behind headline */}
@@ -60,14 +58,13 @@ export function HeroSection() {
 
         {/* CTAs */}
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <button
-            type="button"
-            onClick={openWaitlist}
+          <a
+            href={DOWNLOAD_URL}
             className="rounded px-8 py-3 text-sm font-bold uppercase tracking-widest transition-opacity hover:opacity-90"
             style={{ backgroundColor: "var(--amber)", color: "#0D0900" }}
           >
-            Join the Waitlist
-          </button>
+            Download Free
+          </a>
           <a
             href="#workflow"
             className="rounded border px-8 py-3 text-sm font-medium text-foreground transition-colors hover:border-foreground/50"
@@ -77,7 +74,7 @@ export function HeroSection() {
           </a>
         </div>
         <p className="mt-3 text-center text-xs text-muted-foreground">
-          Windows &nbsp;·&nbsp; macOS &nbsp;·&nbsp; Linux &nbsp;·&nbsp; Download opens soon
+          Windows &nbsp;·&nbsp; macOS &nbsp;·&nbsp; Linux &nbsp;·&nbsp; Out now as TangoXray RX
         </p>
 
         {/* App Screenshot */}

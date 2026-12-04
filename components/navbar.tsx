@@ -2,11 +2,10 @@
 
 import { useState, useEffect } from "react"
 import { Radio } from "lucide-react"
-import { useWaitlist } from "@/components/waitlist-context"
+import { DOWNLOAD_URL, RX_URL } from "@/lib/links"
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
-  const { openWaitlist } = useWaitlist()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -23,11 +22,11 @@ export function Navbar() {
       }`}
     >
       <a
-        href="https://tangoxray.com/rx?utm_source=clearbandai&utm_medium=banner&utm_campaign=legacy_site"
+        href={RX_URL}
         className="block w-full px-4 py-2 text-center text-xs font-semibold tracking-wide transition-opacity hover:opacity-90"
         style={{ backgroundColor: "var(--amber)", color: "#0D0900" }}
       >
-        ClearBand is now TangoXray RX. Hear the before/after &rarr;
+        ClearBand is now TangoXray RX, and it is out. Download it free &rarr;
       </a>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         {/* Logo */}
@@ -65,14 +64,13 @@ export function Navbar() {
             <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: "#3DC87A" }} />
             Core free forever
           </span>
-          <button
-            type="button"
-            onClick={openWaitlist}
+          <a
+            href={DOWNLOAD_URL}
             className="rounded px-4 py-2 text-xs font-bold uppercase tracking-widest transition-opacity hover:opacity-90"
             style={{ backgroundColor: "var(--amber)", color: "#0D0900" }}
           >
-            Join Waitlist
-          </button>
+            Download
+          </a>
         </div>
       </div>
     </header>

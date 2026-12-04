@@ -1,10 +1,8 @@
 "use client"
 
-import { useWaitlist } from "@/components/waitlist-context"
+import { DOWNLOAD_URL } from "@/lib/links"
 
 export function BeforeAfterVideo() {
-  const { openWaitlist } = useWaitlist()
-
   return (
     <section id="before-after" className="py-20 border-t border-border" style={{ backgroundColor: "#0D0900" }}>
       <div className="mx-auto max-w-4xl px-6">
@@ -42,14 +40,13 @@ export function BeforeAfterVideo() {
         </p>
 
         <div className="mt-8 flex justify-center">
-          <button
-            type="button"
-            onClick={openWaitlist}
+          <a
+            href={DOWNLOAD_URL}
             className="rounded px-8 py-3 text-sm font-bold uppercase tracking-widest transition-opacity hover:opacity-90"
             style={{ backgroundColor: "var(--amber)", color: "#0D0900" }}
           >
-            Join the waitlist · $29 founding price
-          </button>
+            Download TangoXray RX · Free
+          </a>
         </div>
       </div>
     </section>

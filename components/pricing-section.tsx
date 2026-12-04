@@ -1,6 +1,6 @@
 "use client"
 
-import { useWaitlist } from "@/components/waitlist-context"
+import { DOWNLOAD_URL, BUY_URL } from "@/lib/links"
 
 const coreFeatures = [
   "Two AI noise-reduction engines (RNNoise + DeepFilterNet)",
@@ -22,8 +22,6 @@ const proFeatures = [
 ]
 
 export function PricingSection() {
-  const { openWaitlist } = useWaitlist()
-
   return (
     <section id="pricing" className="py-24 border-t border-border" style={{ backgroundColor: "#0D0900" }}>
       <div className="mx-auto max-w-6xl px-6">
@@ -65,14 +63,13 @@ export function PricingSection() {
                 ))}
               </ul>
 
-              <button
-                type="button"
-                onClick={openWaitlist}
+              <a
+                href={DOWNLOAD_URL}
                 className="block w-full rounded-lg py-3 text-center text-sm font-bold uppercase tracking-widest transition-opacity hover:opacity-90"
                 style={{ border: "1px solid rgba(60,200,120,0.3)", color: "#3DC87A" }}
               >
-                Get Core When It Opens
-              </button>
+                Download Core
+              </a>
             </div>
           </div>
 
@@ -106,7 +103,7 @@ export function PricingSection() {
                 <span className="text-sm text-muted-foreground pb-2">one-time payment</span>
               </div>
               <p className="text-xs font-semibold mb-8" style={{ color: "var(--amber)" }}>
-                Download opens soon &nbsp;·&nbsp; Waitlist gets it first
+                Out now &nbsp;·&nbsp; 15-day free trial in the app
               </p>
 
               {/* Feature list */}
@@ -123,16 +120,15 @@ export function PricingSection() {
               </ul>
 
               {/* CTA */}
-              <button
-                type="button"
-                onClick={openWaitlist}
+              <a
+                href={BUY_URL}
                 className="block w-full rounded-lg py-4 text-center text-sm font-black uppercase tracking-widest transition-opacity hover:opacity-90"
                 style={{ backgroundColor: "var(--amber)", color: "#0D0900" }}
               >
-                Join the Waitlist
-              </button>
+                Buy Pro · $49
+              </a>
               <p className="mt-3 text-center text-xs text-muted-foreground">
-                Waitlist members lock in <span style={{ color: "var(--amber)" }}>$29 founding price</span>
+                On the waitlist? Your personal founding code is in your email.
               </p>
             </div>
           </div>

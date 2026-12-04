@@ -11,12 +11,9 @@ import { PricingSection } from "@/components/pricing-section"
 import { TechSpecsSection } from "@/components/tech-specs-section"
 import { Footer } from "@/components/footer"
 import { Navbar } from "@/components/navbar"
-import { WaitlistProvider } from "@/components/waitlist-context"
-import { WaitlistModal } from "@/components/waitlist-modal"
 
 export default function Home() {
   return (
-    <WaitlistProvider>
       <main className="min-h-screen" style={{ backgroundColor: "#0D0900" }}>
         <Navbar />
         <HeroSection />
@@ -31,8 +28,6 @@ export default function Home() {
         <PricingSection />
         <TechSpecsSection />
         <Footer />
-        <WaitlistModal />
       </main>
-    </WaitlistProvider>
   )
 }

@@ -15,6 +15,9 @@ export function Footer() {
 
           {/* Links */}
           <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-muted-foreground">
+            <a href="https://tangoxray.com/rx?utm_source=clearbandai&utm_medium=footer&utm_campaign=legacy_site" className="transition-colors hover:text-foreground">
+              TangoXray RX
+            </a>
             <a href="/privacy" className="transition-colors hover:text-foreground">
               Privacy Policy
             </a>

@@ -1,10 +1,8 @@
 "use client"
 
-import { useWaitlist } from "@/components/waitlist-context"
+import { DOWNLOAD_URL } from "@/lib/links"
 
 export function SocialProof() {
-  const { openWaitlist } = useWaitlist()
-
   return (
     <section
       className="py-24 border-t border-border relative overflow-hidden"
@@ -27,20 +25,19 @@ export function SocialProof() {
           From the shack
         </p>
         <h2 className="text-3xl font-bold text-foreground sm:text-4xl text-balance">
-          Be one of the first operators on the air with it
+          Out now as TangoXray RX
         </h2>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-          The download opens to the waitlist first. Join to get it as soon as it&apos;s ready and
-          lock in the founding price.
+          ClearBand shipped under its new name, TangoXray RX. Core is free. Pro runs for 15 days in
+          the app with no key and no card, then it is a one-time $49.
         </p>
-        <button
-          type="button"
-          onClick={openWaitlist}
+        <a
+          href={DOWNLOAD_URL}
           className="mt-8 rounded px-8 py-3 text-sm font-bold uppercase tracking-widest transition-opacity hover:opacity-90"
           style={{ backgroundColor: "var(--amber)", color: "#0D0900" }}
         >
-          Join the Waitlist
-        </button>
+          Download Free
+        </a>
       </div>
     </section>
   )
